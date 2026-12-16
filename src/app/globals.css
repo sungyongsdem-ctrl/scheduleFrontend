@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  --sapphire-50: #eef2ff;
+  --sapphire-100: #e0e9ff;
+  --sapphire-200: #c3d3ff;
+  --sapphire-300: #9bb4fe;
+  --sapphire-400: #698bfb;
+  --sapphire-500: #3b5bf7;
+  --sapphire-600: #1a36ed;
+  --sapphire-700: #1427da;
+  --sapphire-800: #1721b1;
+  --sapphire-900: #19228b;
+  --sapphire-950: #121655;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: 'Pretendard', Inter, system-ui, sans-serif;
+  background-color: #f4f6fb;
+}
+
+#__next {
+  height: 100%;
+}
+
+/* Mobile-first app container */
+.app-container {
+  max-width: 480px;
+  margin: 0 auto;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  position: relative;
+  box-shadow: 0 0 40px rgba(0,0,0,0.12);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #c3d3ff;
+  border-radius: 2px;
+}
+
+/* Sapphire gradients */
+.gradient-sapphire {
+  background: linear-gradient(135deg, #1427da 0%, #3b5bf7 50%, #698bfb 100%);
+}
+.gradient-sapphire-light {
+  background: linear-gradient(135deg, #e0e9ff 0%, #eef2ff 100%);
+}
+
+/* Schedule type badges */
+.badge-daily    { @apply bg-blue-100 text-blue-700 border border-blue-200; }
+.badge-period   { @apply bg-indigo-100 text-indigo-700 border border-indigo-200; }
+.badge-recurring { @apply bg-purple-100 text-purple-700 border border-purple-200; }
+.badge-special  { @apply bg-pink-100 text-pink-700 border border-pink-200; }
+
+/* Bottom tab bar */
+.tab-bar {
+  @apply flex border-t border-gray-100 bg-white;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+.tab-item {
+  @apply flex-1 flex flex-col items-center justify-center py-2 gap-0.5 text-xs text-gray-400 cursor-pointer transition-colors;
+}
+.tab-item.active {
+  @apply text-sapphire-600;
+}
+
+/* Cards */
+.card {
+  @apply bg-white rounded-2xl shadow-sm border border-gray-100;
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-sapphire-400 focus:border-transparent text-gray-800 placeholder-gray-400;
+}
+
+/* Button styles */
+.btn-primary {
+  @apply bg-sapphire-600 hover:bg-sapphire-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+}
+.btn-secondary {
+  @apply bg-sapphire-50 hover:bg-sapphire-100 text-sapphire-700 font-semibold py-3 px-6 rounded-xl transition-colors;
+}
+.btn-ghost {
+  @apply hover:bg-gray-100 text-gray-600 font-medium py-2 px-4 rounded-xl transition-colors;
+}
+
+/* Chat bubble */
+.chat-bubble-mine {
+  @apply bg-sapphire-600 text-white rounded-2xl rounded-tr-sm px-4 py-2 max-w-xs;
+}
+.chat-bubble-other {
+  @apply bg-gray-100 text-gray-800 rounded-2xl rounded-tl-sm px-4 py-2 max-w-xs;
+}
+
+/* Progress bar */
+.progress-bar {
+  @apply h-2 rounded-full bg-gray-100 overflow-hidden;
+}
+.progress-fill {
+  @apply h-full rounded-full bg-gradient-to-r from-sapphire-500 to-sapphire-400 transition-all duration-500;
+}
